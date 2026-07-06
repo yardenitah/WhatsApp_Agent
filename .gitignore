@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+credentials.json
+token.json
+server.log
+.claude/settings.local.json

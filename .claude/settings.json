@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ngrok config *)",
+      "Bash(nohup ngrok http 8001)",
+      "Bash(disown)",
+      "Bash(curl -s http://localhost:4040/api/tunnels)",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(data['tunnels'][0]['public_url']\\)\")"
+    ]
+  }
+}
