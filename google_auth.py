@@ -5,12 +5,17 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-# read-only on purpose: even if this token leaked, it couldn't delete/send email
-SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
+# gmail.readonly: even if this token leaked, it couldn't delete/send email
+# calendar.events (not the broader "calendar" scope): can create/edit events
+# only, not touch calendar settings or delete the calendar itself
+SCOPES = [
+    "https://www.googleapis.com/auth/gmail.readonly",
+    "https://www.googleapis.com/auth/calendar.events",
+]
 
 
-def get_gmail_credentials() -> Credentials:
-    """Returns valid Gmail API credentials. Runs the browser consent flow the first time, then reuses a cached token."""
+def get_google_credentials() -> Credentials:
+    """Returns valid Google API credentials (Gmail + Calendar scopes). Runs the browser consent flow the first time, then reuses a cached token."""
     creds = None
     if os.path.exists("token.json"):
         # reuse the token saved from a previous run, so we don't reopen the browser every time

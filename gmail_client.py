@@ -3,7 +3,7 @@ import base64
 
 from googleapiclient.discovery import build
 
-from google_auth import get_gmail_credentials
+from google_auth import get_google_credentials
 
 
 def _extract_plain_text(payload: dict) -> str:
@@ -25,7 +25,7 @@ def _extract_plain_text(payload: dict) -> str:
 
 
 def search_emails(query: str, max_results: int = 5) -> list[dict]:
-    creds = get_gmail_credentials()
+    creds = get_google_credentials()
     service = build("gmail", "v1", credentials=creds)
 
     # q uses the same search syntax as the Gmail search box (e.g. "from:netflix", "receipt")
@@ -55,7 +55,7 @@ def search_emails(query: str, max_results: int = 5) -> list[dict]:
 
 
 def get_recent_emails(max_results: int = 15) -> list[dict]:
-    creds = get_gmail_credentials()
+    creds = get_google_credentials()
     service = build("gmail", "v1", credentials=creds)
 
     # no keyword filter at all (besides staying in the inbox) - just the most

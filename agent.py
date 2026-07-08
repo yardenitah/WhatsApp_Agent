@@ -21,6 +21,7 @@ def run_agent(sender: str, incoming_message: str) -> str:
 
     messages.append(HumanMessage(incoming_message))
     response = llm_with_tools.invoke(messages)
+    print(f"🤖🤖🤖 Model response bfror loop: {response} \n\n")
 
     # agent loop: keep letting the model call tools, see the results, and decide
     # whether it needs to call ANOTHER tool - not just one fixed round.
@@ -34,9 +35,13 @@ def run_agent(sender: str, incoming_message: str) -> str:
             tool_result = TOOL_MAP[call["name"]].invoke(call["args"])
             print(f"🚩🚩🚩 Tool result: {tool_result} \n\n")
             messages.append(ToolMessage(content=tool_result, tool_call_id=call["id"]))
+            print(f"📝📝📝 Messages num{iteration} in loop: {messages} \n")
+            
+            
 
         response = llm_with_tools.invoke(messages)
         iteration += 1
+        
 
     reply = response.content
 
