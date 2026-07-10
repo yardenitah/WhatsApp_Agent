@@ -8,3 +8,4 @@ langchain-openai
 langsmith
 google-auth-oauthlib
 google-api-python-client
+pytest
