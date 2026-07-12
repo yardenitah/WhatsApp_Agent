@@ -9,4 +9,5 @@ __pycache__/
 credentials.json
 token.json
 server.log
+graph_diagram.png
 .claude/settings.local.json

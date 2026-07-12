@@ -10,4 +10,5 @@ google-auth-oauthlib
 google-api-python-client
 langgraph
 langgraph-checkpoint-sqlite
+pygraphviz  # optional, only for graph.py visualization - requires `brew install graphviz` first
 pytest
